@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Starter Kit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Student Starter Kit</h1>
+      <p>Your first step into web development</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Welcome!</h2>
+        <p>
+          If you can see this page, you're all set up. This is a simple HTML
+          page to get you started with web development.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Try It Out</h2>
+        <p>Type your name and click the button:</p>
+        <div class="input-group">
+          <input type="text" id="name-input" placeholder="Your name" />
+          <button id="greet-btn">Greet Me</button>
+        </div>
+        <p id="greeting-output" class="output"></p>
+      </section>
+
+      <section class="card">
+        <h2>Next Steps</h2>
+        <ul>
+          <li>Edit this HTML file and refresh to see changes</li>
+          <li>Modify <code>styles.css</code> to change the look</li>
+          <li>Add new JavaScript features in the script below</li>
+          <li>Explore the <code>src/</code> folder for Node.js code</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with the Student Starter Kit &mdash; AeThex Foundation</p>
+    </footer>
+
+    <script>
+      const button = document.getElementById('greet-btn');
+      const input = document.getElementById('name-input');
+      const output = document.getElementById('greeting-output');
+
+      button.addEventListener('click', function () {
+        const name = input.value.trim();
+        if (name) {
+          output.textContent = 'Hello, ' + name + '! Welcome to web dev!';
+        } else {
+          output.textContent = 'Hello, World! Type your name above.';
+        }
+      });
+
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          button.click();
+        }
+      });
+    </script>
+  </body>
+</html>
